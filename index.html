@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f4ee">
+<title>Bitácora 2027 · metas y hábitos</title>
+<style>
+:root{--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+:root,[data-theme=light]{--bg:#f7f4ee;--surface:#fdfbf7;--raised:#efe9df;--cell:#e9e3d8;--text:#1f1b16;--text-2:#5e554a;--muted:#736a5e;--hair:rgba(31,27,22,.1);--hair-2:rgba(31,27,22,.2);--ink:#2c6a70;--on-ink:#fff;--danger:#b4372f;--on-danger:#fff;--shadow:0 8px 24px rgba(31,27,22,.08),0 1px 2px rgba(31,27,22,.06);--backdrop:rgba(31,27,22,.3);color-scheme:light}
+[data-theme=dark]{--bg:#161513;--surface:#1c1a18;--raised:#262421;--cell:#2b2926;--text:#efe9de;--text-2:#aaa398;--muted:#908a80;--hair:rgba(239,233,222,.08);--hair-2:rgba(239,233,222,.18);--ink:#8cc2ba;--on-ink:#12110f;--danger:#e5736b;--on-danger:#1a0f0e;--shadow:0 12px 32px rgba(0,0,0,.45);--backdrop:rgba(0,0,0,.55);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/22px var(--font)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--ink) 28%,transparent)}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--hair-2);background:var(--surface);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.btn:hover{background:var(--raised)}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:transparent}.btn.primary:hover{background:color-mix(in srgb,var(--text) 86%,var(--bg))}
+.btn.danger{background:var(--danger);color:var(--on-danger);border-color:transparent}
+.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--raised)}
+.btn.icon{width:36px;padding:0}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+kbd{font:12px/16px var(--mono);padding:0 5px;border:1px solid var(--hair-2);border-bottom-width:2px;border-radius:4px;color:var(--text-2);background:var(--surface)}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--raised);border:1px solid var(--hair);border-radius:10px}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--text-2);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px var(--hair)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--hair)}
+.top-in{max-width:1520px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:16px;margin-right:auto}
+.menu{position:relative}.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-pop{position:absolute;right:0;top:calc(100% + 6px);width:264px;background:var(--surface);border:1px solid var(--hair);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:30}
+.mi{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border:0;border-radius:6px;background:transparent;font-size:14px;text-align:left;cursor:pointer}
+.mi:hover{background:var(--raised)}.mi.warn{color:var(--danger)}
+.msep{height:1px;background:var(--hair);margin:6px 0}.mlabel{font-size:13px;color:var(--muted);padding:6px 10px}
+.mrow{display:flex;padding:0 10px 6px}
+main{max-width:1520px;margin:0 auto;padding:32px 32px 48px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:24px}
+.intro h1{font:500 36px/1.1 var(--mono);letter-spacing:-.01em}
+.intro p{color:var(--text-2);margin-top:6px}
+#yearStatus{color:var(--text)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--hair-2);background:transparent;color:var(--text-2);font-size:14px;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.chip:hover{background:var(--raised);color:var(--text)}
+.chip[aria-pressed=true]{background:var(--surface);color:var(--text);border-color:var(--text)}
+.chip.add{border-style:dashed}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
+.clickmode{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-2);flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 32px;border-block:1px solid var(--hair)}
+.stat{padding:16px 20px;border-left:1px solid var(--hair)}.stat:first-child{border-left:0;padding-left:0}
+.stat dt{font-size:13px;color:var(--text-2)}
+.stat dd{margin:8px 0 0;font:500 28px/1 var(--mono);font-variant-numeric:tabular-nums}
+.stat dd small{font-size:14px;color:var(--text-2);margin-left:6px;font-weight:400}
+.stat .sub{display:block;margin-top:8px;font-size:13px;line-height:18px;color:var(--muted)}
+.bar{height:3px;border-radius:2px;background:var(--hair-2);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--ink))}
+.empty{border:1px dashed var(--hair-2);border-radius:16px;padding:32px;margin-bottom:32px;max-width:640px;display:grid;gap:12px;justify-items:start}
+.empty h2{font-size:20px;font-weight:500}.empty p{color:var(--text-2)}.empty .row{display:flex;gap:8px;flex-wrap:wrap}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px}
+.month-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.month-head h2{font-size:15px;font-weight:500}
+.mcount{font-size:12px;color:var(--muted)}
+.wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.wk span{font-size:12px;line-height:16px;text-align:center;color:var(--muted);padding-bottom:4px}
+.blank{aspect-ratio:1}
+.day{aspect-ratio:1;position:relative;padding:0;border:0;border-radius:5px;background:var(--cell);color:var(--text-2);font:11px/1 var(--mono);display:grid;place-items:center;cursor:pointer;-webkit-touch-callout:none;user-select:none;transition:background-color .15s var(--ease),color .15s var(--ease),transform .12s var(--ease)}
+.day:hover{box-shadow:inset 0 0 0 1px var(--hair-2)}
+.day:active{transform:scale(.94)}
+.day.future{background:transparent;box-shadow:inset 0 0 0 1px var(--hair);color:var(--muted)}
+.day[data-level="1"]{background:color-mix(in srgb,var(--ink) 24%,var(--cell));color:var(--text)}
+.day[data-level="2"]{background:color-mix(in srgb,var(--ink) 48%,var(--cell));color:var(--text)}
+.day[data-level="3"]{background:color-mix(in srgb,var(--ink) 74%,var(--cell));color:var(--on-ink)}
+.day[data-level="4"]{background:var(--ink);color:var(--on-ink)}
+.day.done{background:var(--c);color:var(--on-c)}
+.day.today{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--text)}
+.day.has-note::after{content:"";position:absolute;top:3px;right:3px;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.75}
+.day:focus-visible{outline:2px solid var(--ink);outline-offset:4px;z-index:1}
+.day.flash{animation:flash 1.4s var(--ease) 1}
+@keyframes flash{0%,45%{box-shadow:0 0 0 2px var(--bg),0 0 0 7px var(--ink)}}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:24px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;background:var(--cell);display:inline-block}
+.mv-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.mv-head h2{font-size:22px;font-weight:500;min-width:190px}
+.mv-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+.mv-wk,.mv-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mv-wk span{font-size:13px;color:var(--muted);padding:0 8px 6px}
+.mv-day{min-height:96px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px;border:1px solid var(--hair);border-radius:10px;background:var(--surface);text-align:left;cursor:pointer;transition:background-color .15s var(--ease)}
+.mv-day:hover{background:var(--raised)}.mv-day.future{background:transparent}
+.mv-num{font-size:13px;color:var(--text-2);width:24px;height:24px;display:grid;place-items:center;margin:-2px 0 0 -2px;border-radius:50%}
+.mv-day.today .mv-num{box-shadow:0 0 0 1.5px var(--text);color:var(--text)}
+.mv-dots{display:flex;flex-wrap:wrap;gap:4px}
+.mv-note{font-size:12px;line-height:16px;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.mv-side{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:20px}
+.mv-side h3{font-size:15px;font-weight:500;margin-bottom:12px}
+.bd{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
+.bd-row{display:flex;align-items:center;gap:8px;font-size:14px}.bd-row .v{margin-left:auto;font-size:13px;color:var(--text-2)}
+.field{display:grid;gap:6px;margin:0 0 16px;border:0;padding:0;min-width:0}
+.field label,.field legend{font-size:14px;font-weight:500;padding:0}
+.opt{font-weight:400;color:var(--muted)}
+input[type=text],textarea,select{width:100%;border:1px solid var(--hair-2);background:var(--bg);border-radius:8px;padding:8px 12px;font-size:16px;line-height:22px}
+textarea{resize:vertical}
+.hint{font-size:13px;line-height:18px;color:var(--muted)}
+.error{font-size:13px;color:var(--danger)}
+.counter{font-size:12px;color:var(--muted);text-align:right}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{position:relative}.swatch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.swatch span{display:block;width:32px;height:32px;border-radius:8px;background:var(--c)}
+.swatch input:checked+span{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}
+.swatch input:focus-visible+span{outline:2px solid var(--ink);outline-offset:5px}
+dialog{border:0;padding:0;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+dialog::backdrop{background:var(--backdrop)}
+.dlg{display:flex;flex-direction:column;max-height:inherit;height:100%}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 24px 12px}
+.d-head h2{font-size:18px;font-weight:500;line-height:24px}
+.d-body{padding:4px 24px 16px;overflow:auto;flex:1}
+.d-foot{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--hair)}
+.modal{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:16px;border:1px solid var(--hair)}
+.modal[open]{animation:rise .22s var(--ease)}
+.sheet{margin:0 0 0 auto;width:min(420px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border-left:1px solid var(--hair)}
+.sheet[open]{animation:slide .3s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes slide{from{opacity:0;transform:translateX(16px)}}
+.meta{font-size:12px;color:var(--muted)}
+.day-nav{display:flex;justify-content:space-between;gap:8px;margin-bottom:16px}
+.notice{font-size:13px;line-height:18px;color:var(--text-2);background:var(--raised);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+.checks{border:0;padding:0;margin:0 0 16px}.checks legend{font-size:14px;font-weight:500;margin-bottom:6px;padding:0}
+.check{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:10px;cursor:pointer}
+.check:hover{background:var(--raised)}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--c)}
+.check .n{display:flex;align-items:center;gap:8px;font-weight:500}
+.check .d{display:block;font-size:13px;line-height:18px;color:var(--muted)}
+.glist{list-style:none;margin:0;padding:0}
+.grow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--hair)}
+.grow:first-child{border-top:0}
+.grow .n{font-weight:500}.grow .m{font-size:13px;color:var(--muted)}
+.acts{display:flex;gap:2px}
+.subh{font-size:14px;font-weight:500;margin:24px 0 4px}
+.tip{position:fixed;z-index:50;pointer-events:none;max-width:260px;background:var(--text);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;line-height:18px;opacity:0;transform:translateY(4px);transition:opacity .16s var(--ease),transform .16s var(--ease)}
+.tip.show{opacity:1;transform:none}
+.tip b{font-weight:500;display:block}.tip ul{list-style:none;margin:4px 0 0;padding:0}.tip li{display:flex;align-items:center;gap:6px}.tip .q{opacity:.72}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,8px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{max-width:1520px;margin:0 auto;padding:16px 32px 32px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:var(--muted);border-top:1px solid var(--hair)}
+.keys{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+@media (max-width:1180px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:960px){.mv-layout{grid-template-columns:1fr}}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-left:0;padding:14px 0;border-top:1px solid var(--hair)}.stat:nth-child(-n+2){border-top:0}.stat:nth-child(even){padding-left:16px;border-left:1px solid var(--hair)}.stat:last-child{grid-column:1/-1}}
+@media (max-width:860px){.months{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}}
+@media (max-width:640px){
+ .top-in,main,footer{padding-left:16px;padding-right:16px}main{padding-top:24px}
+ .lbl{display:none}.top .btn:not(.icon){width:36px;padding:0}
+ .intro h1{font-size:30px}
+ .sheet{margin:auto 0 0;width:100vw;height:auto;max-height:88dvh;border-left:0;border-top:1px solid var(--hair);border-radius:16px 16px 0 0}
+ .sheet[open]{animation-name:rise}
+ .mv-day{min-height:56px;padding:4px;gap:4px}.mv-note{display:none}.mv-grid,.mv-wk{gap:4px}.mv-wk span{padding:0 0 6px;text-align:center}
+ .keys{display:none}
+}
+@media (hover:none){.keys{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+ <div class="brand"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="4" height="4" rx="1" fill="currentColor" opacity=".25"/><rect x="7" y="1" width="4" height="4" rx="1" fill="currentColor" opacity=".25"/><rect x="13" y="1" width="4" height="4" rx="1" fill="var(--ink)"/><rect x="1" y="7" width="4" height="4" rx="1" fill="var(--ink)"/><rect x="7" y="7" width="4" height="4" rx="1" fill="currentColor" opacity=".25"/><rect x="13" y="7" width="4" height="4" rx="1" fill="var(--ink)"/><rect x="1" y="13" width="4" height="4" rx="1" fill="currentColor" opacity=".25"/><rect x="7" y="13" width="4" height="4" rx="1" fill="none" stroke="currentColor"/></svg>Bitácora 2027</div>
+ <button type="button" class="btn" id="todayBtn" aria-label="Ir a hoy" data-icon="cal"><span class="lbl">Hoy</span></button>
+ <button type="button" class="btn" id="goalsBtn" aria-label="Gestionar metas" data-icon="list"><span class="lbl">Metas</span></button>
+ <details class="menu" id="dataMenu">
+  <summary class="btn" aria-label="Datos y ajustes" data-icon="db"><span class="lbl">Datos</span></summary>
+  <div class="menu-pop">
+   <button type="button" class="mi" id="exportBtn" data-icon="down">Exportar respaldo (JSON)</button>
+   <button type="button" class="mi" id="importBtn" data-icon="up">Importar respaldo (JSON)</button>
+   <div class="msep"></div>
+   <p class="mlabel" id="wsLabel">La semana empieza</p>
+   <div class="mrow"><div class="seg" role="group" aria-labelledby="wsLabel"><button type="button" data-ws="1">Lunes</button><button type="button" data-ws="0">Domingo</button></div></div>
+   <div class="msep"></div>
+   <button type="button" class="mi" id="removeSamples" data-icon="x" hidden>Quitar metas de ejemplo</button>
+   <button type="button" class="mi warn" id="resetBtn" data-icon="trash">Reiniciar datos</button>
+  </div>
+ </details>
+ <button type="button" class="btn icon" id="themeBtn"></button>
+</div></header>
+
+<main>
+ <section class="intro">
+  <div><h1>2027</h1><p><span id="yearStatus"></span> · 365 días, del viernes 1 de enero al viernes 31 de diciembre</p></div>
+  <div class="seg" role="group" aria-label="Vista"><button type="button" data-view="year">Año</button><button type="button" data-view="month">Mes</button></div>
+ </section>
+
+ <section class="empty" id="emptyState" hidden>
+  <h2>Todavía no hay metas</h2>
+  <p>Creá una meta o un hábito para empezar a marcar días en el mapa del año</p>
+  <div class="row"><button type="button" class="btn primary" data-action="new-goal" data-icon="plus">Crear primera meta</button><button type="button" class="btn" id="loadSamples">Cargar metas de ejemplo</button></div>
+ </section>
+
+ <section class="controls" id="controls" aria-label="Filtro y modo">
+  <div class="chips" id="chips" role="group" aria-label="Filtrar el mapa"></div>
+  <div class="clickmode" id="clickmode"></div>
+ </section>
+
+ <dl class="stats" id="stats" aria-live="polite"></dl>
+
+ <section id="yearView" aria-label="Mapa del año">
+  <p class="sr-only">Usá las flechas para moverte entre días, Enter para marcar y la tecla D para abrir el detalle</p>
+  <div class="months" id="months"></div>
+  <div class="legend" id="legend"></div>
+ </section>
+
+ <section id="monthView" hidden aria-labelledby="mvTitle">
+  <div class="mv-head"><button type="button" class="btn icon" id="mvPrev" aria-label="Mes anterior" data-icon="left"></button><h2 id="mvTitle"></h2><button type="button" class="btn icon" id="mvNext" aria-label="Mes siguiente" data-icon="right"></button></div>
+  <div class="mv-layout">
+   <div><div class="mv-wk" id="mvWk" aria-hidden="true"></div><div class="mv-grid" id="mvGrid"></div></div>
+   <aside class="mv-side">
+    <h3 id="bdTitle">Metas del mes</h3><ul class="bd" id="bd"></ul>
+    <div class="field"><label for="monthNote" id="monthNoteLabel">Observaciones del mes</label><textarea id="monthNote" rows="6" maxlength="1000"></textarea></div>
+   </aside>
+  </div>
+ </section>
+</main>
+
+<footer><span id="saved">Se guarda en este navegador</span><span class="keys"><span><kbd>T</kbd> hoy</span><span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> moverse</span><span><kbd>Enter</kbd> marcar</span><span><kbd>D</kbd> detalle</span><span><kbd>Shift</kbd> + clic detalle</span></span></footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+<input type="file" id="importInput" accept="application/json,.json" hidden>
+
+<dialog id="dayPanel" class="sheet" aria-labelledby="panelTitle"><div class="dlg">
+ <div class="d-head"><div><p class="meta mono" id="panelMeta"></p><h2 id="panelTitle"></h2></div><button type="button" class="btn icon ghost" data-close aria-label="Cerrar detalle" data-icon="x"></button></div>
+ <div class="d-body">
+  <div class="day-nav"><button type="button" class="btn" id="prevDay" data-icon="left">Anterior</button><button type="button" class="btn" id="nextDay" data-icon-end="right">Siguiente</button></div>
+  <p class="notice" id="panelFuture" hidden>Día por venir. Lo que marques acá no cuenta en las métricas hasta que llegue</p>
+  <fieldset class="checks" id="panelGoals"><legend>Metas cumplidas</legend><div id="panelList"></div></fieldset>
+  <div class="empty" id="panelEmpty" hidden style="margin-bottom:16px;padding:20px"><p>No hay metas activas para marcar</p><button type="button" class="btn primary" data-action="new-goal" data-icon="plus">Crear meta</button></div>
+  <div class="field"><label for="noteInput">Nota del día <span class="opt">opcional</span></label><textarea id="noteInput" rows="4" maxlength="280" aria-describedby="noteCount"></textarea><p class="counter mono" id="noteCount">0/280</p></div>
+ </div>
+ <div class="d-foot"><button type="button" class="btn primary" data-close>Listo</button></div>
+</div></dialog>
+
+<dialog id="goalsDialog" class="modal" aria-labelledby="goalsTitle"><div class="dlg">
+ <div class="d-head"><h2 id="goalsTitle">Metas</h2><button type="button" class="btn icon ghost" data-close aria-label="Cerrar" data-icon="x"></button></div>
+ <div class="d-body"><ul class="glist" id="goalsActive"></ul>
+  <div id="archWrap" hidden><h3 class="subh">Archivadas</h3><p class="hint">No aparecen en el mapa ni en las métricas. Sus registros se conservan</p><ul class="glist" id="goalsArch"></ul></div></div>
+ <div class="d-foot"><button type="button" class="btn" data-close>Cerrar</button><button type="button" class="btn primary" data-action="new-goal" data-icon="plus">Nueva meta</button></div>
+</div></dialog>
+
+<dialog id="goalForm" class="modal" aria-labelledby="gfTitle"><form class="dlg" id="gf" novalidate>
+ <div class="d-head"><h2 id="gfTitle">Nueva meta</h2><button type="button" class="btn icon ghost" data-close aria-label="Cerrar" data-icon="x"></button></div>
+ <div class="d-body">
+  <div class="field"><label for="gfName">Nombre</label><input type="text" id="gfName" maxlength="40" autocomplete="off" aria-describedby="gfErr"><p class="error" id="gfErr" hidden></p></div>
+  <fieldset class="field"><legend>Color</legend><div class="swatches" id="gfColors"></div></fieldset>
+  <div class="field"><label for="gfFreq">Frecuencia objetivo</label><select id="gfFreq"></select><p class="hint">Se usa para calcular el progreso y las rachas</p></div>
+  <div class="field"><label for="gfDesc">Qué cuenta como cumplido <span class="opt">opcional</span></label><textarea id="gfDesc" rows="2" maxlength="140"></textarea></div>
+ </div>
+ <div class="d-foot"><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn primary" id="gfSubmit">Crear meta</button></div>
+</form></dialog>
+
+<dialog id="confirmDialog" class="modal" aria-labelledby="cTitle"><form method="dialog" class="dlg">
+ <div class="d-head"><h2 id="cTitle"></h2></div>
+ <div class="d-body"><p id="cBody" style="color:var(--text-2)"></p>
+  <div class="field" id="cTypeWrap" hidden style="margin-top:16px"><label for="cType">Escribí <kbd id="cWord"></kbd> para confirmar</label><input type="text" id="cType" autocomplete="off"></div></div>
+ <div class="d-foot"><button value="cancel" class="btn" id="cCancel">Cancelar</button><button value="ok" class="btn" id="cOk"></button></div>
+</form></dialog>
+
+<noscript><p style="padding:32px">Esta bitácora necesita JavaScript activado</p></noscript>
+
+<script>
+(() => {
+'use strict';
+const YEAR = 2027, KEY = 'bitacora-2027';
+const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const WD = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const WD1 = ['D','L','M','M','J','V','S'], WD3 = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const COLORS = [['Petróleo','#3f7f86'],['Terracota','#b9644b'],['Musgo','#5e8c61'],['Ocre','#c08a3e'],['Pizarra','#5d7096'],['Ciruela','#8b6283'],['Oliva','#86843f'],['Grafito','#6e6a64']];
+const FREQS = [7,6,5,4,3,2,1];
+const ICON = {
+ plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>',
+ edit:'<path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4 4.4-1.3a2 2 0 0 0 .8-.5z"/>',
+ arch:'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
+ undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+ trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+ down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>', up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+ cal:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15" r="1.5"/>',
+ list:'<path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/>',
+ db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>'
+};
+const svg = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[n]}</svg>`;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0'), cap = s => s[0].toUpperCase() + s.slice(1);
+const keyOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const fromKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const toKey = d => keyOf(d.getFullYear(), d.getMonth(), d.getDate());
+const addDays = (k, n) => { const d = fromKey(k); d.setDate(d.getDate() + n); return toKey(d); };
+const diff = (a, b) => Math.round((fromKey(b) - fromKey(a)) / 864e5);
+const START = keyOf(YEAR, 0, 1), END = keyOf(YEAR, 11, 31);
+const isKey = k => /^\d{4}-\d{2}-\d{2}$/.test(k) && toKey(fromKey(k)) === k;
+const inYear = k => k >= START && k <= END;
+const dim = m => new Date(YEAR, m + 1, 0).getDate();
+const monthOf = k => Number(k.slice(5, 7)) - 1;
+const today = () => toKey(new Date());
+const longDate = k => { const d = fromKey(k); return `${cap(WD[d.getDay()])} ${d.getDate()} de ${MONTHS[d.getMonth()]} de ${d.getFullYear()}`; };
+const shortDate = k => { const d = fromKey(k); return `${d.getDate()} de ${MONTHS[d.getMonth()]}`; };
+const doy = k => diff(START, k) + 1;
+const uid = () => 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const freqLabel = f => f === 7 ? 'Todos los días' : `${plural(f, 'día', 'días')} por semana`;
+const pct = x => `${Math.round(x * 100)}%`;
+function onColor(hex) {
+ const n = parseInt(hex.slice(1), 16);
+ const L = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+ return 1.05 / (L + .05) >= (L + .05) / .062 ? '#ffffff' : '#1f1b16';
+}
+
+function samples() {
+ const t = Date.now();
+ return [
+  ['Estudiar biotecnología', '#3f7f86', 6, '90 minutos de estudio enfocado, práctica de laboratorio o lectura de papers'],
+  ['Avanzar en YouTube', '#b9644b', 3, 'Guion, grabación, edición o publicación de un video'],
+  ['Ejercicio', '#5e8c61', 4, '30 minutos o más de entrenamiento o caminata rápida'],
+  ['Leer', '#c08a3e', 7, '20 páginas de un libro'],
+  ['Dormir 7 h o más', '#5d7096', 7, 'Siete horas o más de sueño la noche anterior']
+ ].map(([name, color, freq, desc], i) => ({ id: 'g' + (t + i).toString(36), name, color, freq, desc, archived: false, sample: true }));
+}
+function blank(withSamples) {
+ return { version: 1, settings: { theme: null, weekStart: 1, clickMode: 'mark' }, filter: 'all', view: 'year', viewMonth: null,
+  goals: withSamples ? samples() : [], marks: {}, notes: {}, monthNotes: {}, savedAt: null };
+}
+function normalize(raw) {
+ if (!raw || typeof raw !== 'object' || !Array.isArray(raw.goals)) throw new Error('formato');
+ const s = blank(false), st = raw.settings || {};
+ s.settings.theme = ['dark', 'light'].includes(st.theme) ? st.theme : null;
+ s.settings.weekStart = st.weekStart === 0 ? 0 : 1;
+ s.settings.clickMode = st.clickMode === 'detail' ? 'detail' : 'mark';
+ const seen = new Set();
+ s.goals = raw.goals.filter(g => g && typeof g.name === 'string' && g.name.trim()).map(g => {
+  let id = typeof g.id === 'string' && g.id ? g.id : uid(); while (seen.has(id)) id = uid(); seen.add(id);
+  return { id, name: g.name.trim().slice(0, 40), color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : COLORS[0][1],
+   freq: FREQS.includes(Number(g.freq)) ? Number(g.freq) : 7, desc: typeof g.desc === 'string' ? g.desc.slice(0, 140) : '', archived: !!g.archived, sample: !!g.sample };
+ });
+ const ids = new Set(s.goals.map(g => g.id));
+ for (const [k, v] of Object.entries(raw.marks || {})) { if (!isKey(k) || !inYear(k) || !Array.isArray(v)) continue; const l = [...new Set(v.filter(i => ids.has(i)))]; if (l.length) s.marks[k] = l; }
+ for (const [k, v] of Object.entries(raw.notes || {})) if (isKey(k) && inYear(k) && typeof v === 'string' && v.trim()) s.notes[k] = v.slice(0, 280);
+ for (const [k, v] of Object.entries(raw.monthNotes || {})) if (/^2027-(0[1-9]|1[0-2])$/.test(k) && typeof v === 'string' && v.trim()) s.monthNotes[k] = v.slice(0, 1000);
+ const fg = s.goals.find(g => g.id === raw.filter);
+ s.filter = fg && !fg.archived ? fg.id : 'all';
+ s.view = raw.view === 'month' ? 'month' : 'year';
+ s.viewMonth = Number.isInteger(raw.viewMonth) && raw.viewMonth >= 0 && raw.viewMonth < 12 ? raw.viewMonth : null;
+ s.savedAt = typeof raw.savedAt === 'string' ? raw.savedAt : null;
+ return s;
+}
+
+let state;
+{
+ const raw = localStorage.getItem(KEY);
+ try { state = raw ? normalize(JSON.parse(raw)) : blank(false); }
+ catch (e) { if (raw) localStorage.setItem(KEY + '-ilegible', raw); state = blank(false); }
+}
+let storageOk = true;
+function save() {
+ state.savedAt = new Date().toISOString();
+ try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+ renderSaved();
+}
+let saveTimer;
+const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); };
+const flushSave = () => { if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; save(); } };
+
+const active = () => state.goals.filter(g => !g.archived);
+const goal = id => state.goals.find(g => g.id === id);
+const marksOf = k => state.marks[k] || [];
+const isDone = (id, k) => marksOf(k).includes(id);
+const doneOn = k => { const a = new Set(active().map(g => g.id)); return marksOf(k).filter(i => a.has(i)); };
+function setMark(id, k, on) { const l = marksOf(k).filter(x => x !== id); if (on) l.push(id); if (l.length) state.marks[k] = l; else delete state.marks[k]; }
+function elapsedEnd() { const t = today(); return t < START ? null : t > END ? END : t; }
+const elapsed = () => { const e = elapsedEnd(); return e ? diff(START, e) + 1 : 0; };
+function refMonth() { const t = today(); return t < START ? 0 : t > END ? 11 : monthOf(t); }
+function* range(a, b) { for (let k = a; k <= b; k = addDays(k, 1)) yield k; }
+
+function dayStreaks(pred) {
+ const end = elapsedEnd(); if (!end) return { cur: 0, best: 0 };
+ let best = 0, run = 0;
+ for (const k of range(START, end)) { if (pred(k)) best = Math.max(best, ++run); else run = 0; }
+ let cur = 0, k = end;
+ if (!pred(k) && end === today()) k = addDays(k, -1);
+ while (k >= START && pred(k)) { cur++; k = addDays(k, -1); }
+ return { cur, best };
+}
+let weeksCache = null, weeksWs = null;
+function weeks() {
+ const ws = state.settings.weekStart;
+ if (weeksCache && weeksWs === ws) return weeksCache;
+ const list = []; let w = null;
+ for (const k of range(START, END)) { if (!w || fromKey(k).getDay() === ws) list.push(w = []); w.push(k); }
+ weeksWs = ws; return weeksCache = list;
+}
+function weekStreaks(g) {
+ const end = elapsedEnd(); if (!end) return { cur: 0, best: 0 };
+ const t = today();
+ const rel = weeks().filter(w => w[0] <= end).map(w => ({
+  met: w.filter(k => k <= end && isDone(g.id, k)).length >= Math.min(g.freq, w.length),
+  complete: w[w.length - 1] < t
+ }));
+ let best = 0, run = 0;
+ for (const w of rel) { if (w.met) best = Math.max(best, ++run); else if (w.complete) run = 0; }
+ let cur = 0, i = rel.length - 1;
+ if (i >= 0 && !rel[i].met && !rel[i].complete) i--;
+ while (i >= 0 && rel[i].met) { cur++; i--; }
+ return { cur, best };
+}
+function goalStats(g) {
+ const end = elapsedEnd(), m = refMonth();
+ let done = 0, mDone = 0;
+ if (end) for (const [k, l] of Object.entries(state.marks)) if (k <= end && l.includes(g.id)) { done++; if (monthOf(k) === m) mDone++; }
+ const yT = Math.max(1, Math.round(365 * g.freq / 7)), mT = Math.max(1, Math.round(dim(m) * g.freq / 7));
+ return { done, yT, mDone, mT, annual: done / yT, monthly: mDone / mT, unit: g.freq === 7 ? 'day' : 'week',
+  ...(g.freq === 7 ? dayStreaks(k => isDone(g.id, k)) : weekStreaks(g)) };
+}
+const unitHtml = (n, u) => `${n}<small>${u === 'day' ? (n === 1 ? 'día' : 'días') : (n === 1 ? 'semana' : 'semanas')}</small>`;
+
+/* ---------- Render ---------- */
+function renderIntro() {
+ const t = today(); let s;
+ if (t < START) { const n = diff(t, START); s = `Empieza en ${plural(n, 'día', 'días')}`; }
+ else if (t > END) s = 'Año completo';
+ else { const d = doy(t); s = `Día ${d} de 365, quedan ${365 - d}`; }
+ $('#yearStatus').textContent = s;
+}
+function renderEmpty() {
+ const none = !active().length;
+ $('#emptyState').hidden = !none; $('#controls').hidden = none; $('#stats').hidden = none;
+}
+function renderChips() {
+ $('#chips').innerHTML = `<button type="button" class="chip" data-filter="all" aria-pressed="${state.filter === 'all'}">Resumen general</button>` +
+  active().map(g => `<button type="button" class="chip" data-filter="${g.id}" aria-pressed="${state.filter === g.id}" style="--c:${g.color}"><span class="dot"></span>${esc(g.name)}</button>`).join('') +
+  `<button type="button" class="chip add" data-action="new-goal">${svg('plus')}Nueva meta</button>`;
+}
+function renderClickMode() {
+ const el = $('#clickmode');
+ if (state.view === 'month') { el.innerHTML = '<span>Clic en un día abre el detalle</span>'; return; }
+ const all = state.filter === 'all';
+ el.innerHTML = `<span id="cmLabel">Clic en un día</span><div class="seg" role="group" aria-labelledby="cmLabel">
+  <button type="button" data-cm="mark" aria-pressed="${!all && state.settings.clickMode === 'mark'}" ${all ? 'disabled' : ''}>Marcar meta</button>
+  <button type="button" data-cm="detail" aria-pressed="${all || state.settings.clickMode === 'detail'}" ${all ? 'disabled' : ''}>Ver detalle</button></div>
+  <span class="hint">${all ? 'Elegí una meta arriba para marcar con un clic' : 'Shift + clic abre el detalle'}</span>`;
+}
+function renderStats() {
+ if (!active().length) return;
+ const m = refMonth(), el = elapsed(), g = state.filter !== 'all' ? goal(state.filter) : null;
+ let items;
+ if (g) {
+  const s = goalStats(g);
+  items = [
+   ['Progreso anual', pct(s.annual), `${s.done} de ${s.yT} días objetivo`, s.annual, g.color],
+   [`Este mes · ${MONTHS[m]}`, pct(s.monthly), `${s.mDone} de ${s.mT} días objetivo`, s.monthly, g.color],
+   ['Racha actual', unitHtml(s.cur, s.unit), s.unit === 'day' ? 'Días seguidos cumpliendo' : `Semanas seguidas con ${g.freq} días o más`],
+   ['Mejor racha', unitHtml(s.best, s.unit), `En ${YEAR}`],
+   ['Días cumplidos', `${s.done}<small>/ ${el}</small>`, 'Sobre los días transcurridos del año']
+  ];
+ } else {
+  const per = active().map(goalStats), avg = a => a.reduce((x, y) => x + Math.min(y, 1), 0) / a.length;
+  const end = elapsedEnd(); let any = 0;
+  if (end) for (const k of Object.keys(state.marks)) if (k <= end && doneOn(k).length) any++;
+  const st = dayStreaks(k => doneOn(k).length > 0), n = per.length;
+  items = [
+   ['Progreso anual', pct(avg(per.map(p => p.annual))), `Promedio de ${plural(n, 'meta', 'metas')} contra su objetivo`, avg(per.map(p => p.annual))],
+   [`Este mes · ${MONTHS[m]}`, pct(avg(per.map(p => p.monthly))), 'Promedio del mes contra el objetivo', avg(per.map(p => p.monthly))],
+   ['Racha actual', unitHtml(st.cur, 'day'), 'Días seguidos con al menos una meta'],
+   ['Mejor racha', unitHtml(st.best, 'day'), `En ${YEAR}`],
+   ['Días con registro', `${any}<small>/ ${el}</small>`, 'Sobre los días transcurridos del año']
+  ];
+ }
+ $('#stats').innerHTML = items.map(([l, v, sub, bar, c]) => `<div class="stat"><dt>${l}</dt><dd>${v}</dd>${bar !== undefined ? `<div class="bar" style="${c ? `--c:${c}` : ''}"><i style="width:${Math.min(100, Math.round(bar * 100))}%"></i></div>` : ''}<span class="sub">${sub}</span></div>`).join('');
+}
+let focusKey = null;
+function cellAttrs(k) {
+ const t = today(), g = state.filter !== 'all' ? goal(state.filter) : null, done = doneOn(k), cls = ['day'];
+ let style = '', pressed = null, level = 0;
+ if (k > t) cls.push('future'); if (k === t) cls.push('today'); if (state.notes[k]) cls.push('has-note');
+ if (g) { pressed = done.includes(g.id); if (pressed) { cls.push('done'); style = `--c:${g.color};--on-c:${onColor(g.color)}`; } }
+ else if (done.length) { const r = done.length / active().length; level = r >= 1 ? 4 : r >= 2 / 3 ? 3 : r >= 1 / 3 ? 2 : 1; }
+ const label = `${longDate(k)}. ${done.length ? 'Cumplidas: ' + done.map(i => goal(i).name).join(', ') : k > t ? 'Día por venir' : 'Sin registros'}${state.notes[k] ? '. Tiene nota' : ''}`;
+ return { cls: cls.join(' '), style, pressed, level, label };
+}
+function renderYear() {
+ const ws = state.settings.weekStart, order = [0, 1, 2, 3, 4, 5, 6].map(i => (i + ws) % 7);
+ if (!focusKey || !inYear(focusKey)) focusKey = inYear(today()) ? today() : START;
+ let h = '';
+ for (let m = 0; m < 12; m++) {
+  h += `<section class="month" aria-labelledby="mh${m}"><div class="month-head"><h2 id="mh${m}">${cap(MONTHS[m])}</h2><span class="mcount mono" id="mc${m}"></span></div><div class="wk" aria-hidden="true">${order.map(d => `<span>${WD1[d]}</span>`).join('')}</div><div class="days">`;
+  h += '<span class="blank" aria-hidden="true"></span>'.repeat((new Date(YEAR, m, 1).getDay() - ws + 7) % 7);
+  for (let d = 1; d <= dim(m); d++) {
+   const k = keyOf(YEAR, m, d), a = cellAttrs(k);
+   h += `<button type="button" class="${a.cls}" data-k="${k}" tabindex="${k === focusKey ? 0 : -1}" aria-label="${esc(a.label)}"${a.pressed !== null ? ` aria-pressed="${a.pressed}"` : ''}${a.level ? ` data-level="${a.level}"` : ''}${a.style ? ` style="${a.style}"` : ''}>${d}</button>`;
+  }
+  h += '</div></section>';
+ }
+ $('#months').innerHTML = h;
+ for (let m = 0; m < 12; m++) monthCount(m);
+}
+function monthCount(m) {
+ const g = state.filter !== 'all' ? state.filter : null; let n = 0;
+ for (let d = 1; d <= dim(m); d++) { const l = doneOn(keyOf(YEAR, m, d)); if (g ? l.includes(g) : l.length) n++; }
+ const el = $('#mc' + m); el.textContent = `${n}/${dim(m)}`;
+ el.setAttribute('aria-label', `${plural(n, 'día', 'días')} ${g ? 'cumplidos' : 'con registro'} de ${dim(m)}`);
+}
+function updateCell(k) {
+ const b = $(`#months .day[data-k="${k}"]`); if (!b) return;
+ const a = cellAttrs(k);
+ b.className = a.cls; b.style.cssText = a.style; b.setAttribute('aria-label', a.label);
+ a.pressed === null ? b.removeAttribute('aria-pressed') : b.setAttribute('aria-pressed', a.pressed);
+ a.level ? b.dataset.level = a.level : b.removeAttribute('data-level');
+ monthCount(monthOf(k));
+}
+function renderLegend() {
+ const g = state.filter !== 'all' ? goal(state.filter) : null;
+ const ring = '<span><i class="sw" style="background:transparent;box-shadow:0 0 0 1.5px var(--text)"></i>Hoy</span>';
+ $('#legend').innerHTML = g
+  ? `<span><i class="sw" style="background:${g.color}"></i>Cumplido</span><span><i class="sw"></i>Sin registro</span><span><i class="sw" style="background:transparent;box-shadow:inset 0 0 0 1px var(--hair-2)"></i>Por venir</span>${ring}`
+  : `<span>Menos</span>${[0, 24, 48, 74, 100].map(p => `<i class="sw" style="background:color-mix(in srgb,var(--ink) ${p}%,var(--cell))"></i>`).join('')}<span>Más metas cumplidas en el día</span>${ring}`;
+}
+function renderMonth() {
+ const m = state.viewMonth ?? refMonth(), ws = state.settings.weekStart, t = today(), end = elapsedEnd();
+ state.viewMonth = m;
+ $('#mvTitle').textContent = `${cap(MONTHS[m])} ${YEAR}`;
+ $('#mvPrev').disabled = m === 0; $('#mvNext').disabled = m === 11;
+ $('#mvWk').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => `<span>${WD3[(i + ws) % 7]}</span>`).join('');
+ let h = '<span aria-hidden="true"></span>'.repeat((new Date(YEAR, m, 1).getDay() - ws + 7) % 7);
+ for (let d = 1; d <= dim(m); d++) {
+  const k = keyOf(YEAR, m, d), done = doneOn(k), note = state.notes[k], a = cellAttrs(k);
+  h += `<button type="button" class="mv-day${k === t ? ' today' : ''}${k > t ? ' future' : ''}" data-k="${k}" aria-label="${esc(a.label)}"><span class="mv-num mono">${d}</span><span class="mv-dots">${done.map(i => `<span class="dot" style="--c:${goal(i).color}"></span>`).join('')}</span>${note ? `<span class="mv-note">${esc(note)}</span>` : ''}</button>`;
+ }
+ $('#mvGrid').innerHTML = h;
+ $('#bdTitle').textContent = `Metas en ${MONTHS[m]}`;
+ $('#bd').innerHTML = active().map(g => {
+  const target = Math.max(1, Math.round(dim(m) * g.freq / 7)); let n = 0;
+  for (let d = 1; d <= dim(m); d++) { const k = keyOf(YEAR, m, d); if (end && k <= end && isDone(g.id, k)) n++; }
+  return `<li style="--c:${g.color}"><div class="bd-row"><span class="dot"></span>${esc(g.name)}<span class="v mono">${n}/${target}</span></div><div class="bar"><i style="width:${Math.min(100, Math.round(n / target * 100))}%"></i></div></li>`;
+ }).join('') || '<li class="hint">Sin metas activas</li>';
+ $('#monthNoteLabel').textContent = `Observaciones de ${MONTHS[m]}`;
+ $('#monthNote').value = state.monthNotes[`${YEAR}-${pad(m + 1)}`] || '';
+}
+function renderView() {
+ hideTip();
+ $('#yearView').hidden = state.view !== 'year'; $('#monthView').hidden = state.view !== 'month';
+ $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
+ if (state.view === 'month') renderMonth();
+}
+function renderWs() { $$('[data-ws]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.ws) === state.settings.weekStart)); }
+function renderSaved() {
+ const el = $('#saved');
+ if (!storageOk) { el.textContent = 'No se pudo guardar en este navegador. Exportá un respaldo'; return; }
+ el.textContent = state.savedAt ? `Guardado en este navegador a las ${new Date(state.savedAt).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}` : 'Se guarda automáticamente en este navegador';
+}
+function renderAll() {
+ const fg = goal(state.filter); if (!fg || fg.archived) state.filter = 'all';
+ renderIntro(); renderEmpty(); renderChips(); renderClickMode(); renderStats(); renderYear(); renderLegend(); renderView(); renderWs(); renderSaved();
+ $('#removeSamples').hidden = !state.goals.some(g => g.sample);
+}
+function afterMarkChange(k) {
+ updateCell(k); renderStats();
+ if (state.view === 'month') renderMonth();
+}
+
+/* ---------- Theme ---------- */
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const theme = () => state.settings.theme || (mq.matches ? 'dark' : 'light');
+function applyTheme() {
+ const th = theme(); document.documentElement.dataset.theme = th;
+ $('meta[name="theme-color"]').content = th === 'dark' ? '#161513' : '#f7f4ee';
+ const b = $('#themeBtn'), l = th === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+ b.innerHTML = svg(th === 'dark' ? 'sun' : 'moon'); b.setAttribute('aria-label', l); b.title = l;
+}
+mq.addEventListener('change', () => { if (!state.settings.theme) applyTheme(); });
+
+/* ---------- Feedback ---------- */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); }
+const announce = msg => { $('#live').textContent = msg; };
+
+/* ---------- Tooltip ---------- */
+const tip = $('#tip'), canHover = matchMedia('(hover: hover)');
+function showTip(b) {
+ const k = b.dataset.k, done = doneOn(k), note = state.notes[k];
+ tip.innerHTML = `<b>${longDate(k)}</b>${done.length ? `<ul>${done.map(i => `<li><span class="dot" style="--c:${goal(i).color}"></span>${esc(goal(i).name)}</li>`).join('')}</ul>` : `<span class="q">${k > today() ? 'Día por venir' : 'Sin registros'}</span>`}${note ? `<span class="q" style="display:block;margin-top:4px">“${esc(note.length > 80 ? note.slice(0, 80) + '…' : note)}”</span>` : ''}`;
+ const r = b.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+ let top = r.top - th - 8; if (top < 8) top = r.bottom + 8;
+ tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, innerWidth - tw - 8)) + 'px';
+ tip.style.top = top + 'px'; tip.classList.add('show');
+}
+const hideTip = () => tip.classList.remove('show');
+for (const id of ['#months', '#mvGrid']) {
+ const c = $(id);
+ c.addEventListener('mouseover', e => { const b = e.target.closest('[data-k]'); if (b && canHover.matches) showTip(b); });
+ c.addEventListener('mouseout', e => { if (!e.relatedTarget || !c.contains(e.relatedTarget.closest('[data-k]'))) hideTip(); });
+ c.addEventListener('focusin', e => { const b = e.target.closest('[data-k]'); if (b && b.matches(':focus-visible')) showTip(b); });
+ c.addEventListener('focusout', hideTip);
+}
+addEventListener('scroll', hideTip, { passive: true });
+
+/* ---------- Year grid interaction ---------- */
+function setFocus(k, move) {
+ const old = $(`#months .day[tabindex="0"]`); if (old) old.tabIndex = -1;
+ focusKey = k; const b = $(`#months .day[data-k="${k}"]`);
+ if (b) { b.tabIndex = 0; if (move) b.focus(); }
+ return b;
+}
+function activate(k, forceDetail) {
+ setFocus(k, false);
+ if (forceDetail || state.filter === 'all' || state.settings.clickMode === 'detail') return openPanel(k);
+ const g = goal(state.filter), on = !isDone(g.id, k);
+ setMark(g.id, k, on); save(); afterMarkChange(k);
+ announce(`${g.name}: ${on ? 'marcado' : 'desmarcado'} el ${shortDate(k)}`);
+ if ($('#tip').classList.contains('show')) { const b = $(`#months .day[data-k="${k}"]`); if (b) showTip(b); }
+}
+const grid = $('#months');
+let lpT = null, lpFired = false;
+grid.addEventListener('click', e => { const b = e.target.closest('.day'); if (!b) return; if (lpFired) { lpFired = false; return; } activate(b.dataset.k, e.shiftKey); });
+grid.addEventListener('contextmenu', e => { const b = e.target.closest('.day'); if (!b) return; e.preventDefault(); openPanel(b.dataset.k); });
+grid.addEventListener('pointerdown', e => { const b = e.target.closest('.day'); if (!b || e.pointerType === 'mouse') return; lpFired = false; lpT = setTimeout(() => { lpFired = true; openPanel(b.dataset.k); }, 500); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => grid.addEventListener(ev, () => clearTimeout(lpT)));
+grid.addEventListener('keydown', e => {
+ const b = e.target.closest('.day'); if (!b) return;
+ const k = b.dataset.k, m = monthOf(k), d = Number(k.slice(8)); let n;
+ switch (e.key) {
+  case 'ArrowRight': n = addDays(k, 1); break; case 'ArrowLeft': n = addDays(k, -1); break;
+  case 'ArrowDown': n = addDays(k, 7); break; case 'ArrowUp': n = addDays(k, -7); break;
+  case 'Home': n = keyOf(YEAR, m, 1); break; case 'End': n = keyOf(YEAR, m, dim(m)); break;
+  case 'PageDown': n = m < 11 ? keyOf(YEAR, m + 1, Math.min(d, dim(m + 1))) : END; break;
+  case 'PageUp': n = m > 0 ? keyOf(YEAR, m - 1, Math.min(d, dim(m - 1))) : START; break;
+  case 'd': case 'D': e.preventDefault(); openPanel(k); return;
+  default: return;
+ }
+ e.preventDefault(); setFocus(n < START ? START : n > END ? END : n, true);
+});
+$('#mvGrid').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) openPanel(b.dataset.k); });
+
+function goToday() {
+ const t = today(); let k = t;
+ if (!inYear(t)) { k = t < START ? START : END; toast(t < START ? `Hoy es ${longDate(t).toLowerCase()}. El año empieza en ${plural(diff(t, START), 'día', 'días')}` : `${YEAR} ya terminó`); }
+ if (state.view === 'month') { state.viewMonth = monthOf(k); save(); renderMonth(); const b = $(`#mvGrid [data-k="${k}"]`); if (b) b.focus(); return; }
+ const b = setFocus(k, true); if (!b) return;
+ b.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+ b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
+ setTimeout(() => b.classList.remove('flash'), 1500);
+}
+
+/* ---------- Dialogs ---------- */
+const openers = new WeakMap();
+function openDialog(d) { if (d.open) return; openers.set(d, document.activeElement); hideTip(); $('#dataMenu').open = false; d.showModal(); }
+$$('dialog').forEach(d => {
+ d.addEventListener('click', e => { if (e.target === d) d.close(); });
+ d.addEventListener('close', () => {
+  const o = openers.get(d);
+  let target = o && o.isConnected ? o : (o && o.dataset && o.dataset.k ? $(`#months [data-k="${o.dataset.k}"]`) : null);
+  if (target && !document.querySelector('dialog[open]:not(#confirmDialog)') || target && target.closest('dialog[open]')) target.focus();
+ });
+});
+document.addEventListener('click', e => {
+ const c = e.target.closest('[data-close]'); if (c) { c.closest('dialog').close(); return; }
+ const a = e.target.closest('[data-action="new-goal"]'); if (a) openGoalForm(null);
+});
+
+/* Day panel */
+let panelKey = null;
+const dayPanel = $('#dayPanel');
+function openPanel(k) { panelKey = k; renderPanel(); openDialog(dayPanel); }
+function renderPanel() {
+ const k = panelKey, gs = active();
+ $('#panelTitle').textContent = longDate(k);
+ $('#panelMeta').textContent = `Día ${doy(k)} de 365`;
+ $('#panelFuture').hidden = !(k > today());
+ $('#prevDay').disabled = k === START; $('#nextDay').disabled = k === END;
+ $('#panelGoals').hidden = !gs.length; $('#panelEmpty').hidden = !!gs.length;
+ $('#panelList').innerHTML = gs.map(g => `<label class="check" style="--c:${g.color}"><input type="checkbox" data-goal="${g.id}"${isDone(g.id, k) ? ' checked' : ''}><span><span class="n"><span class="dot"></span>${esc(g.name)}</span>${g.desc ? `<span class="d">${esc(g.desc)}</span>` : ''}</span></label>`).join('');
+ $('#noteInput').value = state.notes[k] || ''; noteCount();
+}
+const noteCount = () => { $('#noteCount').textContent = `${$('#noteInput').value.length}/280`; };
+$('#panelList').addEventListener('change', e => {
+ const i = e.target.closest('input[data-goal]'); if (!i) return;
+ setMark(i.dataset.goal, panelKey, i.checked); save(); afterMarkChange(panelKey);
+});
+$('#noteInput').addEventListener('input', e => {
+ const v = e.target.value; if (v.trim()) state.notes[panelKey] = v; else delete state.notes[panelKey];
+ noteCount(); updateCell(panelKey); saveSoon();
+});
+const stepDay = n => { flushSave(); panelKey = addDays(panelKey, n); setFocus(panelKey, false); renderPanel(); };
+$('#prevDay').addEventListener('click', () => stepDay(-1));
+$('#nextDay').addEventListener('click', () => stepDay(1));
+dayPanel.addEventListener('close', () => { flushSave(); if (state.view === 'month') renderMonth(); });
+
+/* Goals list */
+const goalsDialog = $('#goalsDialog');
+function goalRow(g) {
+ const n = Object.values(state.marks).filter(l => l.includes(g.id)).length;
+ const b = (act, icon, label) => `<button type="button" class="btn icon ghost" data-act="${act}" data-id="${g.id}" aria-label="${label} ${esc(g.name)}" title="${label}">${svg(icon)}</button>`;
+ return `<li class="grow" style="--c:${g.color}"><span class="dot"></span><div><div class="n">${esc(g.name)}</div><div class="m">${freqLabel(g.freq)} · ${plural(n, 'día marcado', 'días marcados')}</div>${g.desc ? `<div class="m">${esc(g.desc)}</div>` : ''}</div><div class="acts">${g.archived ? b('restore', 'undo', 'Restaurar') : b('edit', 'edit', 'Editar') + b('archive', 'arch', 'Archivar')}${b('delete', 'trash', 'Eliminar')}</div></li>`;
+}
+function renderGoalsList() {
+ const act = active(), arch = state.goals.filter(g => g.archived);
+ $('#goalsActive').innerHTML = act.length ? act.map(goalRow).join('') : '<li class="hint" style="padding:12px 0">No hay metas activas</li>';
+ $('#archWrap').hidden = !arch.length; $('#goalsArch').innerHTML = arch.map(goalRow).join('');
+}
+$('#goalsBtn').addEventListener('click', () => { renderGoalsList(); openDialog(goalsDialog); });
+goalsDialog.addEventListener('click', async e => {
+ const b = e.target.closest('[data-act]'); if (!b) return;
+ const g = goal(b.dataset.id); if (!g) return;
+ if (b.dataset.act === 'edit') return openGoalForm(g.id);
+ if (b.dataset.act === 'archive') { g.archived = true; toast('Meta archivada. Sus registros se conservan'); }
+ if (b.dataset.act === 'restore') { g.archived = false; toast('Meta restaurada'); }
+ if (b.dataset.act === 'delete') {
+  const n = Object.values(state.marks).filter(l => l.includes(g.id)).length;
+  const ok = await confirmBox({ title: `Eliminar “${g.name}”`, body: `Se borran la meta y ${plural(n, 'día marcado', 'días marcados')}. No se puede deshacer. Si querés conservar el historial, archivala.`, ok: 'Eliminar meta', danger: true });
+  if (!ok) return;
+  state.goals = state.goals.filter(x => x.id !== g.id);
+  for (const k of Object.keys(state.marks)) setMark(g.id, k, false);
+  toast('Meta eliminada');
+ }
+ save(); renderAll(); renderGoalsList();
+ const first = $('#goalsDialog [data-act]'); (first || $('#goalsDialog [data-action]')).focus();
+});
+
+/* Goal form */
+let editingId = null;
+const gfDialog = $('#goalForm');
+$('#gfFreq').innerHTML = FREQS.map(f => `<option value="${f}">${freqLabel(f)}</option>`).join('');
+$('#gfColors').innerHTML = COLORS.map(([n, h]) => `<label class="swatch" style="--c:${h}"><input type="radio" name="gfColor" value="${h}" aria-label="${n}"><span></span></label>`).join('');
+function openGoalForm(id) {
+ editingId = id; const g = id ? goal(id) : null;
+ const used = new Set(active().map(x => x.color));
+ const color = g ? g.color : (COLORS.find(c => !used.has(c[1])) || COLORS[0])[1];
+ $('#gfTitle').textContent = g ? 'Editar meta' : 'Nueva meta';
+ $('#gfSubmit').textContent = g ? 'Guardar cambios' : 'Crear meta';
+ $('#gfName').value = g ? g.name : ''; $('#gfDesc').value = g ? g.desc : ''; $('#gfFreq').value = String(g ? g.freq : 7);
+ let r = $(`#gfColors input[value="${color}"]`);
+ if (!r) { $('#gfColors').insertAdjacentHTML('beforeend', `<label class="swatch" style="--c:${color}"><input type="radio" name="gfColor" value="${color}" aria-label="Color actual"><span></span></label>`); r = $(`#gfColors input[value="${color}"]`); }
+ r.checked = true; gfErr(null);
+ openDialog(gfDialog); $('#gfName').focus();
+}
+function gfErr(msg) {
+ const e = $('#gfErr'), i = $('#gfName');
+ e.hidden = !msg; e.textContent = msg || '';
+ msg ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid');
+}
+$('#gfName').addEventListener('input', () => gfErr(null));
+$('#gf').addEventListener('submit', e => {
+ e.preventDefault();
+ const name = $('#gfName').value.trim();
+ if (!name) { gfErr('Escribí un nombre para la meta'); return $('#gfName').focus(); }
+ if (state.goals.some(g => g.id !== editingId && g.name.toLowerCase() === name.toLowerCase())) { gfErr('Ya existe una meta con ese nombre'); return $('#gfName').focus(); }
+ const data = { name, color: ($('#gfColors input:checked') || {}).value || COLORS[0][1], freq: Number($('#gfFreq').value), desc: $('#gfDesc').value.trim() };
+ if (editingId) { Object.assign(goal(editingId), data); toast('Meta actualizada'); }
+ else { state.goals.push({ id: uid(), archived: false, ...data }); toast('Meta creada'); }
+ save(); gfDialog.close(); renderAll();
+ if (goalsDialog.open) renderGoalsList(); if (dayPanel.open) renderPanel();
+});
+
+/* Confirm */
+function confirmBox({ title, body, ok = 'Confirmar', danger = false, word = null }) {
+ return new Promise(res => {
+  const d = $('#confirmDialog'), okB = $('#cOk'), inp = $('#cType');
+  $('#cTitle').textContent = title; $('#cBody').textContent = body;
+  okB.textContent = ok; okB.className = 'btn ' + (danger ? 'danger' : 'primary');
+  $('#cTypeWrap').hidden = !word; inp.value = ''; okB.disabled = !!word;
+  if (word) { $('#cWord').textContent = word; inp.oninput = () => { okB.disabled = inp.value.trim().toUpperCase() !== word; }; }
+  d.returnValue = '';
+  d.addEventListener('close', () => res(d.returnValue === 'ok'), { once: true });
+  openDialog(d); (word ? inp : $('#cCancel')).focus();
+ });
+}
+
+/* ---------- Controls ---------- */
+$('#chips').addEventListener('click', e => {
+ const b = e.target.closest('[data-filter]'); if (!b) return;
+ state.filter = b.dataset.filter; save(); renderAll();
+ const nb = $(`#chips [data-filter="${state.filter}"]`); if (nb) nb.focus();
+});
+$('#clickmode').addEventListener('click', e => {
+ const b = e.target.closest('[data-cm]'); if (!b || b.disabled) return;
+ state.settings.clickMode = b.dataset.cm; save(); renderClickMode(); $(`#clickmode [data-cm="${b.dataset.cm}"]`).focus();
+});
+$$('[data-view]').forEach(b => b.addEventListener('click', () => {
+ state.view = b.dataset.view; if (state.view === 'month' && state.viewMonth == null) state.viewMonth = refMonth();
+ save(); renderView(); renderClickMode();
+}));
+$('#mvPrev').addEventListener('click', () => { state.viewMonth = Math.max(0, state.viewMonth - 1); save(); renderMonth(); });
+$('#mvNext').addEventListener('click', () => { state.viewMonth = Math.min(11, state.viewMonth + 1); save(); renderMonth(); });
+$('#monthNote').addEventListener('input', e => {
+ const k = `${YEAR}-${pad(state.viewMonth + 1)}`; if (e.target.value.trim()) state.monthNotes[k] = e.target.value; else delete state.monthNotes[k];
+ saveSoon();
+});
+$('#todayBtn').addEventListener('click', goToday);
+$('#themeBtn').addEventListener('click', () => { state.settings.theme = theme() === 'dark' ? 'light' : 'dark'; save(); applyTheme(); });
+$('#loadSamples').addEventListener('click', () => { state.goals.push(...samples()); save(); renderAll(); toast('Metas de ejemplo cargadas'); });
+
+const menu = $('#dataMenu');
+document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+$$('[data-ws]').forEach(b => b.addEventListener('click', () => {
+ state.settings.weekStart = Number(b.dataset.ws); weeksCache = null; save(); renderAll(); toast(`La semana empieza el ${b.textContent.toLowerCase()}`);
+}));
+$('#exportBtn').addEventListener('click', () => {
+ menu.open = false;
+ const blob = new Blob([JSON.stringify({ app: 'bitacora-2027', exportedAt: new Date().toISOString(), ...state }, null, 2)], { type: 'application/json' });
+ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `bitacora-2027-respaldo-${today()}.json`;
+ document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+ toast('Respaldo descargado');
+});
+$('#importBtn').addEventListener('click', () => { menu.open = false; $('#importInput').click(); });
+$('#importInput').addEventListener('change', async e => {
+ const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+ let next;
+ try { next = normalize(JSON.parse(await f.text())); } catch (err) { return toast('Ese archivo no es un respaldo válido de esta bitácora'); }
+ const ok = await confirmBox({ title: 'Importar respaldo', body: `El respaldo tiene ${plural(next.goals.length, 'meta', 'metas')} y ${plural(Object.keys(next.marks).length, 'día', 'días')} con registros. Va a reemplazar todo lo que hay ahora en este navegador.`, ok: 'Reemplazar datos' });
+ if (!ok) return;
+ state = next; weeksCache = null; save(); applyTheme(); renderAll(); toast('Respaldo importado');
+});
+$('#removeSamples').addEventListener('click', async () => {
+ menu.open = false;
+ const ids = new Set(state.goals.filter(g => g.sample).map(g => g.id));
+ const ok = await confirmBox({ title: 'Quitar metas de ejemplo', body: `Se borran ${plural(ids.size, 'meta de ejemplo', 'metas de ejemplo')} y sus días marcados. Tus metas propias no se tocan.`, ok: 'Quitar ejemplos', danger: true });
+ if (!ok) return;
+ state.goals = state.goals.filter(g => !ids.has(g.id));
+ for (const k of Object.keys(state.marks)) for (const id of ids) setMark(id, k, false);
+ save(); renderAll(); toast('Metas de ejemplo quitadas');
+});
+$('#resetBtn').addEventListener('click', async () => {
+ menu.open = false;
+ const ok = await confirmBox({ title: 'Reiniciar datos', body: 'Se borran todas las metas, los días marcados y las notas guardadas en este navegador. Exportá un respaldo antes si querés conservarlos.', ok: 'Borrar todo', danger: true, word: 'BORRAR' });
+ if (!ok) return;
+ const { theme: th, weekStart } = state.settings;
+ state = blank(false); state.settings.theme = th; state.settings.weekStart = weekStart; weeksCache = null;
+ save(); renderAll(); toast('Datos borrados');
+});
+
+document.addEventListener('keydown', e => {
+ if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); return; }
+ if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
+ if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+ if (e.key === 't' || e.key === 'T') { e.preventDefault(); goToday(); }
+});
+addEventListener('storage', e => {
+ if (e.key !== KEY || !e.newValue) return;
+ try { state = normalize(JSON.parse(e.newValue)); weeksCache = null; applyTheme(); renderAll(); } catch (err) {}
+});
+let lastDay = today();
+setInterval(() => { if (today() !== lastDay) { lastDay = today(); renderAll(); } }, 60000);
+
+$$('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', svg(el.dataset.icon)));
+$$('[data-icon-end]').forEach(el => el.insertAdjacentHTML('beforeend', svg(el.dataset.iconEnd)));
+applyTheme(); renderAll();
+if (!localStorage.getItem(KEY)) save();
+})();
+</script>
+</body>
+</html>
